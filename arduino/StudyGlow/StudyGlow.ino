@@ -37,9 +37,14 @@ void setup() {
 
 void loop() {
   int light = readLightLevel();
+  float distance = readDistance();
 
   Serial.print("Light level: ");
-  Serial.println(light);
+  Serial.print(light);
+
+  Serial.print(" | Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
 
   delay(500);
 
@@ -49,3 +54,24 @@ int readLightLevel() {
   int lightValue = analogRead(ldrPin);
   return lightValue;
 }
+// Measures the distance of an object
+float readDistance() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+
+  digitalWrite(trigPin, LOW);
+
+  unsigned long duration = pulseIn(echoPin, HIGH, 30000);
+
+  if (duration == 0) {
+    return -1;
+  }
+
+  float distance = duration * 0.0343 / 2;
+
+  return distance;
+}
+
