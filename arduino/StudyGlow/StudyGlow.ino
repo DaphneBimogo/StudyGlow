@@ -1,6 +1,6 @@
 // StudyGlow - Smart Moodlight
 
-// Light sensor
+// Light sensor 
 const int ldrPin = A0;
 
 // Ultrasonic sensor
