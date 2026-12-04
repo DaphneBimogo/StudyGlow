@@ -59,6 +59,8 @@ void loop() {
   Serial.print(" | Button: ");
   Serial.println(pressed);
 
+  setColor(255, 0, 255);
+
   delay(500);
 }
 // Reads the ambient light level
@@ -81,6 +83,11 @@ float readDistance() {
   if (duration == 0) {
     return -1;
   }
+  
+  float distance = duration * 0.0343 / 2;
+
+  return distance;
+}
 //Read the joystick X-axis
 int readJoystickX() {
   return analogRead(joystickX);
@@ -95,10 +102,9 @@ int readJoystickY() {
 bool isButtonPressed() {
   return digitalRead(joystickButton) == LOW;
 }
-  
-
-  float distance = duration * 0.0343 / 2;
-
-  return distance;
+// Controls the RGB LED colour
+void setColor(int red, int green, int blue) {
+  analogWrite(redPin, red);
+  analogWrite(greenPin, green);
+  analogWrite(bluePin, blue);
 }
-
