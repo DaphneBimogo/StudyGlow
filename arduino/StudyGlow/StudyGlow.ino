@@ -39,15 +39,27 @@ void loop() {
   int light = readLightLevel();
   float distance = readDistance();
 
+  int x = readJoystickX();
+  int y = readJoystickY();
+  bool pressed = isButtonPressed();
+
   Serial.print("Light level: ");
   Serial.print(light);
 
   Serial.print(" | Distance: ");
   Serial.print(distance);
-  Serial.println(" cm");
+  Serial.print(" cm");
+
+  Serial.print(" | X: ");
+  Serial.print(x);
+
+  Serial.print(" | Y: ");
+  Serial.print(y);
+
+  Serial.print(" | Button: ");
+  Serial.println(pressed);
 
   delay(500);
-
 }
 // Reads the ambient light level
 int readLightLevel() {
@@ -69,6 +81,21 @@ float readDistance() {
   if (duration == 0) {
     return -1;
   }
+//Read the joystick X-axis
+int readJoystickX() {
+  return analogRead(joystickX);
+}
+
+// Reads the joystick Y-axis
+int readJoystickY() {
+  return analogRead(joystickY);
+}
+
+// Checks if the joystick button is pressed
+bool isButtonPressed() {
+  return digitalRead(joystickButton) == LOW;
+}
+  
 
   float distance = duration * 0.0343 / 2;
 
