@@ -36,6 +36,16 @@ void setup() {
 }
 
 void loop() {
+  int light = readLightLevel();
 
+  Serial.print("Light level: ");
+  Serial.println(light);
 
+  delay(500);
+
+}
+// Reads the ambient light level
+int readLightLevel() {
+  int lightValue = analogRead(ldrPin);
+  return lightValue;
 }
