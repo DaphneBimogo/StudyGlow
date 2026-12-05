@@ -17,6 +17,11 @@ const int redPin = 3;
 const int greenPin = 5;
 const int bluePin = 6;
 
+// StudyGlow thresholds
+int lightThreshold = 60; // if the LDR reading is below 60 StudyGlow considers the environment relatively dark
+float distanceThreshold = 25.0; // if a valid distance measurement is below 25cm, StudyGlow triggers a proximity alert
+
+
 void setup() {
   Serial.begin(9600);
 
@@ -59,7 +64,8 @@ void loop() {
   Serial.print(" | Button: ");
   Serial.println(pressed);
 
-  setColor(255, 0, 255);
+  updateMoodlight(light, distance);
+
 
   delay(500);
 }
@@ -107,4 +113,17 @@ void setColor(int red, int green, int blue) {
   analogWrite(redPin, red);
   analogWrite(greenPin, green);
   analogWrite(bluePin, blue);
+}
+// Updates the moodlight based on sensor measurements
+void updateMoodlight(int light, float distance) {
+
+  if (distance > 0 && distance < distanceThreshold) {
+    setColor(255, 0, 0);
+  }
+  else if (light < lightThreshold) {
+    setColor(255, 255, 0);
+  }
+  else {
+    setColor(0, 255, 0);
+  }
 }
