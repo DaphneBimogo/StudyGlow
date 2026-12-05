@@ -21,6 +21,9 @@ const int bluePin = 6;
 int lightThreshold = 60; // if the LDR reading is below 60 StudyGlow considers the environment relatively dark
 float distanceThreshold = 25.0; // if a valid distance measurement is below 25cm, StudyGlow triggers a proximity alert
 
+// StudyGlow operating mode
+bool automaticMode = true;
+bool previousButtonState = false;
 
 void setup() {
   Serial.begin(9600);
@@ -47,6 +50,7 @@ void loop() {
   int x = readJoystickX();
   int y = readJoystickY();
   bool pressed = isButtonPressed();
+  updateMode(pressed);
 
   Serial.print("Light level: ");
   Serial.print(light);
@@ -64,8 +68,21 @@ void loop() {
   Serial.print(" | Button: ");
   Serial.println(pressed);
 
-  updateMoodlight(light, distance);
+  Serial.print(" | Mode: ");
 
+  if (automaticMode) {
+    Serial.println("AUTO");
+  }
+  else {
+    Serial.println("MANUAL");
+  }
+
+  if (automaticMode) {
+  updateMoodlight(light, distance);
+  }
+  else {
+  setColor(255, 0, 255);
+  }
 
   delay(500);
 }
@@ -126,4 +143,13 @@ void updateMoodlight(int light, float distance) {
   else {
     setColor(0, 255, 0);
   }
+}
+// Switches between automatic and manual modes
+void updateMode(bool pressed) {
+
+  if (pressed && !previousButtonState) {
+    automaticMode = !automaticMode;
+  }
+
+  previousButtonState = pressed;
 }
