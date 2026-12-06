@@ -30,6 +30,9 @@ bool previousButtonState = false;
 const int joystickLowThreshold = 200;
 const int joystickHighThreshold = 800;
 
+// Current LED colour
+String currentColor = "OFF"; // This variable allows Arduino to remember the current LED colour and communicate it to Node-RED
+
 void setup() {
   Serial.begin(9600);
 
@@ -54,41 +57,20 @@ void loop() {
 
   int x = readJoystickX();
   int y = readJoystickY();
+
   bool pressed = isButtonPressed();
   updateMode(pressed);
 
-  Serial.print("Light level: ");
-  Serial.print(light);
-
-  Serial.print(" | Distance: ");
-  Serial.print(distance);
-  Serial.print(" cm");
-
-  Serial.print(" | X: ");
-  Serial.print(x);
-
-  Serial.print(" | Y: ");
-  Serial.print(y);
-
-  Serial.print(" | Button: ");
-  Serial.println(pressed);
-
-  Serial.print(" | Mode: ");
-
-  if (automaticMode) {
-    Serial.println("AUTO");
-  }
-  else {
-    Serial.println("MANUAL");
-  }
-
-   // Controls the LED depending on the operating mode
+  // Controls the LED depending on the operating mode
   if (automaticMode) {
     updateMoodlight(light, distance);
   }
   else {
     updateManualColor(x, y);
-  } 
+  }
+
+  // Sends measurements to Node-RED
+  sendData(light, distance, x, y, pressed);
 
   delay(500);
 }
@@ -136,6 +118,25 @@ void setColor(int red, int green, int blue) {
   analogWrite(redPin, red);
   analogWrite(greenPin, green);
   analogWrite(bluePin, blue);
+
+  if (red == 255 && green == 0 && blue == 0) {
+    currentColor = "RED";
+  }
+  else if (red == 255 && green == 255 && blue == 0) {
+    currentColor = "YELLOW";
+  }
+  else if (red == 0 && green == 0 && blue == 255) {
+    currentColor = "BLUE";
+  }
+  else if (red == 0 && green == 255 && blue == 0) {
+    currentColor = "GREEN";
+  }
+  else if (red == 255 && green == 0 && blue == 255) {
+    currentColor = "PURPLE";
+  }
+  else {
+    currentColor = "UNKNOWN";
+  }
 }
 // Updates the moodlight based on sensor measurements
 void updateMoodlight(int light, float distance) {
@@ -185,4 +186,36 @@ void updateManualColor(int x, int y) {
   else if (y > joystickHighThreshold) {
     setColor(255, 0, 255);
   }
+}
+// Sends StudyGlow data to Node-RED in JSON format
+void sendData(int light, float distance, int x, int y, bool pressed) {
+
+  Serial.print("{\"light\":");
+  Serial.print(light);
+
+  Serial.print(",\"distance\":");
+  Serial.print(distance);
+
+  Serial.print(",\"joystickX\":");
+  Serial.print(x);
+
+  Serial.print(",\"joystickY\":");
+  Serial.print(y);
+
+  Serial.print(",\"button\":");
+  Serial.print(pressed);
+
+  Serial.print(",\"mode\":\"");
+
+  if (automaticMode) {
+    Serial.print("AUTO");
+  }
+  else {
+    Serial.print("MANUAL");
+  }
+
+  Serial.print("\",\"colour\":\"");
+  Serial.print(currentColor);
+
+  Serial.println("\"}");
 }
