@@ -1,0 +1,84 @@
+[
+    {
+        "id": "0e9d39a433bdc1cb",
+        "type": "tab",
+        "label": "StudyGlow - Data Collection",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a37a9f598f2b55f2",
+        "type": "serial in",
+        "z": "0e9d39a433bdc1cb",
+        "name": "",
+        "serial": "6c03d198e62dcfa3",
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "147725d2a9143d09"
+            ]
+        ]
+    },
+    {
+        "id": "147725d2a9143d09",
+        "type": "json",
+        "z": "0e9d39a433bdc1cb",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 370,
+        "y": 140,
+        "wires": [
+            [
+                "cc28edcbd9ac7826"
+            ]
+        ]
+    },
+    {
+        "id": "cc28edcbd9ac7826",
+        "type": "debug",
+        "z": "0e9d39a433bdc1cb",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "6c03d198e62dcfa3",
+        "type": "serial-port",
+        "name": "StudyGlow Arduino",
+        "serialport": "COM6",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "abbb503b9a48f43f",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.1.0"
+        }
+    }
+]
