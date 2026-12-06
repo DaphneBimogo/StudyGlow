@@ -26,6 +26,10 @@ int highLightThreshold =400; // if the LDR reading is above 400 StudyGLow consid
 bool automaticMode = true;
 bool previousButtonState = false;
 
+// Joystick movement thresholds
+const int joystickLowThreshold = 200;
+const int joystickHighThreshold = 800;
+
 void setup() {
   Serial.begin(9600);
 
@@ -78,12 +82,13 @@ void loop() {
     Serial.println("MANUAL");
   }
 
+   // Controls the LED depending on the operating mode
   if (automaticMode) {
-  updateMoodlight(light, distance);
+    updateMoodlight(light, distance);
   }
   else {
-  setColor(255, 0, 255);
-  }
+    updateManualColor(x, y);
+  } 
 
   delay(500);
 }
@@ -160,4 +165,24 @@ void updateMode(bool pressed) {
   }
 
   previousButtonState = pressed;
+}
+// Controls the LED colour using the joystick
+void updateManualColor(int x, int y) {
+
+  // Up - Red
+  if (x > joystickHighThreshold) {
+    setColor(255, 0, 0);
+  }
+  // Down - Blue
+  else if (x < joystickLowThreshold) {
+    setColor(0, 0, 255);
+  }
+  // Left - Green
+  else if (y < joystickLowThreshold) {
+    setColor(0, 255, 0);
+  }
+  // Right - Purple
+  else if (y > joystickHighThreshold) {
+    setColor(255, 0, 255);
+  }
 }
