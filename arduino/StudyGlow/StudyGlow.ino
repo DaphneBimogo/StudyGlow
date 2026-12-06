@@ -19,7 +19,8 @@ const int bluePin = 6;
 
 // StudyGlow thresholds
 int lightThreshold = 60; // if the LDR reading is below 60 StudyGlow considers the environment relatively dark
-float distanceThreshold = 25.0; // if a valid distance measurement is below 25cm, StudyGlow triggers a proximity alert
+float distanceThreshold = 30.0; // if a valid distance measurement is below 30cm, StudyGlow triggers a proximity alert
+int highLightThreshold =400; // if the LDR reading is above 400 StudyGLow consideres the environment to be too bright
 
 // StudyGlow operating mode
 bool automaticMode = true;
@@ -134,12 +135,19 @@ void setColor(int red, int green, int blue) {
 // Updates the moodlight based on sensor measurements
 void updateMoodlight(int light, float distance) {
 
+  // Checks if an object is too close
   if (distance > 0 && distance < distanceThreshold) {
     setColor(255, 0, 0);
   }
+  // Checks if the environment is too dark
   else if (light < lightThreshold) {
     setColor(255, 255, 0);
   }
+  // Checks if the environment is too bright
+  else if (light > highLightThreshold) {
+    setColor(0, 0, 255);
+  }
+  // Displays green when no alert condition is detected
   else {
     setColor(0, 255, 0);
   }
