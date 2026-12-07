@@ -13,7 +13,7 @@
         "z": "0e9d39a433bdc1cb",
         "name": "",
         "serial": "6c03d198e62dcfa3",
-        "x": 150,
+        "x": 130,
         "y": 140,
         "wires": [
             [
@@ -29,13 +29,15 @@
         "property": "payload",
         "action": "",
         "pretty": false,
-        "x": 370,
+        "x": 330,
         "y": 140,
         "wires": [
             [
                 "cc28edcbd9ac7826",
                 "7cc21e40a93c3343",
-                "1033f6a1a3151117"
+                "1033f6a1a3151117",
+                "4572164603a51252",
+                "7ac260091cd6e09d"
             ]
         ]
     },
@@ -51,7 +53,7 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 580,
+        "x": 540,
         "y": 140,
         "wires": []
     },
@@ -61,7 +63,7 @@
         "z": "0e9d39a433bdc1cb",
         "name": "Ambient Light Gauge",
         "group": "daac68765d156a6b",
-        "order": 1,
+        "order": 2,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -103,8 +105,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 200,
-        "y": 340,
+        "x": 160,
+        "y": 440,
         "wires": [
             []
         ]
@@ -128,8 +130,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 230,
-        "y": 240,
+        "x": 150,
+        "y": 300,
         "wires": [
             [
                 "8a7935c930e00c81"
@@ -142,7 +144,7 @@
         "z": "0e9d39a433bdc1cb",
         "name": "Object Distance Gauge",
         "group": "daac68765d156a6b",
-        "order": 0,
+        "order": 1,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -184,8 +186,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 550,
-        "y": 340,
+        "x": 470,
+        "y": 360,
         "wires": [
             []
         ]
@@ -209,11 +211,113 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 520,
-        "y": 240,
+        "x": 360,
+        "y": 260,
         "wires": [
             [
                 "07c41bfe23a7a5d9"
+            ]
+        ]
+    },
+    {
+        "id": "67e33def53a1acf3",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "42e4597bb4324496",
+        "order": 1,
+        "width": "3",
+        "height": "2",
+        "name": "Operating Mode Indicator",
+        "label": "Operating Mode",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 670,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "4572164603a51252",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Mode",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.mode",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 570,
+        "y": 200,
+        "wires": [
+            [
+                "67e33def53a1acf3"
+            ]
+        ]
+    },
+    {
+        "id": "590e490272739680",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "42e4597bb4324496",
+        "order": 0,
+        "width": "3",
+        "height": "2",
+        "name": "LED Colour Indicator",
+        "label": "LED Colour",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 900,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "7ac260091cd6e09d",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract LED",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.colour",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 770,
+        "y": 180,
+        "wires": [
+            [
+                "590e490272739680"
             ]
         ]
     },
@@ -241,6 +345,22 @@
         "id": "daac68765d156a6b",
         "type": "ui-group",
         "name": "Sensor Readings",
+        "page": "981f4364d0946baa",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "42e4597bb4324496",
+        "type": "ui-group",
+        "name": "System Status",
         "page": "981f4364d0946baa",
         "width": 6,
         "height": 1,
@@ -331,7 +451,7 @@
         }
     },
     {
-        "id": "c657030e3c41d3b6",
+        "id": "75a2e846673935c6",
         "type": "global-config",
         "env": [],
         "modules": {
