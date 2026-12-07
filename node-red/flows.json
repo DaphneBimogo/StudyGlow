@@ -33,7 +33,9 @@
         "y": 140,
         "wires": [
             [
-                "cc28edcbd9ac7826"
+                "cc28edcbd9ac7826",
+                "7cc21e40a93c3343",
+                "1033f6a1a3151117"
             ]
         ]
     },
@@ -52,6 +54,168 @@
         "x": 580,
         "y": 140,
         "wires": []
+    },
+    {
+        "id": "8a7935c930e00c81",
+        "type": "ui-gauge",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Ambient Light Gauge",
+        "group": "daac68765d156a6b",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Ambient Light",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "ADC",
+        "icon": "brightness-6",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5c64d6",
+                "text": "Dark",
+                "textType": "str"
+            },
+            {
+                "from": "60",
+                "color": "#00ff88",
+                "text": "Moderate",
+                "textType": "str"
+            },
+            {
+                "from": "400",
+                "color": "#eac153",
+                "text": "Bright",
+                "textType": "str"
+            }
+        ],
+        "min": 0,
+        "max": "1023",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 200,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7cc21e40a93c3343",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Light",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.light",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 230,
+        "y": 240,
+        "wires": [
+            [
+                "8a7935c930e00c81"
+            ]
+        ]
+    },
+    {
+        "id": "07c41bfe23a7a5d9",
+        "type": "ui-gauge",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Object Distance Gauge",
+        "group": "daac68765d156a6b",
+        "order": 0,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Object Distance",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "cm",
+        "icon": "ruler",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ea5353",
+                "text": "Close",
+                "textType": "str"
+            },
+            {
+                "from": "30",
+                "color": "#ffc800",
+                "text": "Nearby",
+                "textType": "str"
+            },
+            {
+                "from": "60",
+                "color": "#5cd65c",
+                "text": "Far",
+                "textType": "str"
+            }
+        ],
+        "min": 0,
+        "max": "400",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 550,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1033f6a1a3151117",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Distance",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.distance",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 240,
+        "wires": [
+            [
+                "07c41bfe23a7a5d9"
+            ]
+        ]
     },
     {
         "id": "6c03d198e62dcfa3",
@@ -74,11 +238,105 @@
         "responsetimeout": 10000
     },
     {
-        "id": "abbb503b9a48f43f",
+        "id": "daac68765d156a6b",
+        "type": "ui-group",
+        "name": "Sensor Readings",
+        "page": "981f4364d0946baa",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "981f4364d0946baa",
+        "type": "ui-page",
+        "name": "Live Monitoring",
+        "ui": "b9a1972491bda492",
+        "path": "/monitoring",
+        "icon": "monitor-dashboard",
+        "layout": "grid",
+        "theme": "594fdc5a2b9693f9",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "b9a1972491bda492",
+        "type": "ui-base",
+        "name": "StudyGlow",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "594fdc5a2b9693f9",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "c657030e3c41d3b6",
         "type": "global-config",
         "env": [],
         "modules": {
-            "node-red-node-serialport": "2.1.0"
+            "node-red-node-serialport": "2.1.0",
+            "@flowfuse/node-red-dashboard": "1.38.0"
         }
     }
 ]
