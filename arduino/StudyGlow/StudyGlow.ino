@@ -52,6 +52,9 @@ void setup() {
 }
 
 void loop() {
+
+  receiveCommands();
+  
   int light = readLightLevel();
   float distance = readDistance();
 
@@ -218,4 +221,29 @@ void sendData(int light, float distance, int x, int y, bool pressed) {
   Serial.print(currentColor);
 
   Serial.println("\"}");
+}
+// Receives commands from Node-RED
+void receiveCommands() {
+
+  if (Serial.available() > 0) {
+
+    String command = Serial.readStringUntil('\n');
+    command.trim();
+
+    if (command.startsWith("LIGHT:")) {
+      int newThreshold = command.substring(6).toInt();
+
+      if (newThreshold > 0 && newThreshold < highLightThreshold) {
+        lightThreshold = newThreshold;
+      }
+    }
+
+    else if (command.startsWith("DISTANCE:")) {
+      float newThreshold = command.substring(9).toFloat();
+
+      if (newThreshold >= 2 && newThreshold <= 400) {
+        distanceThreshold = newThreshold;
+      }
+    }
+  }
 }
