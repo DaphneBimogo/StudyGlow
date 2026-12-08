@@ -322,6 +322,71 @@
         ]
     },
     {
+        "id": "6ce57218dc5a9ab3",
+        "type": "serial out",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Send Commands to Arduino",
+        "serial": "6c03d198e62dcfa3",
+        "x": 820,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "14b55116b6fe69fd",
+        "type": "ui-slider",
+        "z": "0e9d39a433bdc1cb",
+        "group": "42e4597bb4324496",
+        "name": "Light Threshold Slider",
+        "label": "Light Threshold",
+        "tooltip": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": "1",
+        "max": "399",
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": true,
+        "x": 200,
+        "y": 560,
+        "wires": [
+            [
+                "23d3a7c48350c632"
+            ]
+        ]
+    },
+    {
+        "id": "23d3a7c48350c632",
+        "type": "function",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Format Light Command",
+        "func": "msg.payload = \"LIGHT:\" + msg.payload;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 500,
+        "wires": [
+            [
+                "6ce57218dc5a9ab3"
+            ]
+        ]
+    },
+    {
         "id": "6c03d198e62dcfa3",
         "type": "serial-port",
         "name": "StudyGlow Arduino",
@@ -338,7 +403,7 @@
         "newline": "\\n",
         "bin": "false",
         "out": "char",
-        "addchar": "",
+        "addchar": "\\n",
         "responsetimeout": 10000
     },
     {
@@ -451,7 +516,7 @@
         }
     },
     {
-        "id": "75a2e846673935c6",
+        "id": "a8c392c532b32c3c",
         "type": "global-config",
         "env": [],
         "modules": {
