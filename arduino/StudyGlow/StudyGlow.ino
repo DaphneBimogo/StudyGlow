@@ -220,7 +220,16 @@ void sendData(int light, float distance, int x, int y, bool pressed) {
   Serial.print("\",\"colour\":\"");
   Serial.print(currentColor);
 
-  Serial.println("\"}");
+  // Send the current light threshold
+  Serial.print("\",\"lightThreshold\":");
+  Serial.print(lightThreshold);
+
+  // Send the current distance threshold
+  Serial.print(",\"distanceThreshold\":");
+  Serial.print(distanceThreshold);
+
+  // Close the JSON object and start a new line
+  Serial.println("}");
 }
 // Receives commands from Node-RED
 void receiveCommands() {
