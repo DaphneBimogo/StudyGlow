@@ -358,8 +358,8 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": true,
-        "x": 200,
-        "y": 560,
+        "x": 180,
+        "y": 500,
         "wires": [
             [
                 "23d3a7c48350c632"
@@ -380,6 +380,61 @@
         "libs": [],
         "x": 490,
         "y": 500,
+        "wires": [
+            [
+                "6ce57218dc5a9ab3"
+            ]
+        ]
+    },
+    {
+        "id": "06c0606f5b6390d8",
+        "type": "ui-slider",
+        "z": "0e9d39a433bdc1cb",
+        "group": "42e4597bb4324496",
+        "name": "Distance Threshold",
+        "label": "Distance Threshold (cm)",
+        "tooltip": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": "1",
+        "max": "500",
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": true,
+        "x": 170,
+        "y": 560,
+        "wires": [
+            [
+                "b2168ebbead1bf8b"
+            ]
+        ]
+    },
+    {
+        "id": "b2168ebbead1bf8b",
+        "type": "function",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Set Distance Threshold",
+        "func": "msg.payload = \"DISTANCE:\" + msg.payload;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 560,
         "wires": [
             [
                 "6ce57218dc5a9ab3"
@@ -516,7 +571,7 @@
         }
     },
     {
-        "id": "a8c392c532b32c3c",
+        "id": "1b1b8e49ad2939c5",
         "type": "global-config",
         "env": [],
         "modules": {
