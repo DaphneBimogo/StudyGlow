@@ -13,8 +13,8 @@
         "z": "0e9d39a433bdc1cb",
         "name": "",
         "serial": "6c03d198e62dcfa3",
-        "x": 130,
-        "y": 140,
+        "x": 110,
+        "y": 60,
         "wires": [
             [
                 "147725d2a9143d09"
@@ -29,15 +29,17 @@
         "property": "payload",
         "action": "",
         "pretty": false,
-        "x": 330,
-        "y": 140,
+        "x": 310,
+        "y": 60,
         "wires": [
             [
                 "cc28edcbd9ac7826",
                 "7cc21e40a93c3343",
                 "1033f6a1a3151117",
                 "4572164603a51252",
-                "7ac260091cd6e09d"
+                "7ac260091cd6e09d",
+                "f69c501e663afe3e",
+                "b3d86fe3b6c191ea"
             ]
         ]
     },
@@ -53,8 +55,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 540,
-        "y": 140,
+        "x": 500,
+        "y": 20,
         "wires": []
     },
     {
@@ -105,8 +107,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 160,
-        "y": 440,
+        "x": 120,
+        "y": 200,
         "wires": [
             []
         ]
@@ -131,7 +133,7 @@
         "to": "",
         "reg": false,
         "x": 150,
-        "y": 300,
+        "y": 120,
         "wires": [
             [
                 "8a7935c930e00c81"
@@ -186,8 +188,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 470,
-        "y": 360,
+        "x": 830,
+        "y": 260,
         "wires": [
             []
         ]
@@ -211,8 +213,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 360,
-        "y": 260,
+        "x": 500,
+        "y": 160,
         "wires": [
             [
                 "07c41bfe23a7a5d9"
@@ -239,8 +241,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 670,
-        "y": 300,
+        "x": 810,
+        "y": 180,
         "wires": []
     },
     {
@@ -262,8 +264,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 570,
-        "y": 200,
+        "x": 590,
+        "y": 120,
         "wires": [
             [
                 "67e33def53a1acf3"
@@ -290,8 +292,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 900,
-        "y": 380,
+        "x": 840,
+        "y": 120,
         "wires": []
     },
     {
@@ -313,8 +315,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 770,
-        "y": 180,
+        "x": 590,
+        "y": 80,
         "wires": [
             [
                 "590e490272739680"
@@ -358,8 +360,8 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": true,
-        "x": 180,
-        "y": 500,
+        "x": 280,
+        "y": 340,
         "wires": [
             [
                 "23d3a7c48350c632"
@@ -378,8 +380,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 490,
-        "y": 500,
+        "x": 350,
+        "y": 460,
         "wires": [
             [
                 "6ce57218dc5a9ab3"
@@ -413,8 +415,8 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": true,
-        "x": 170,
-        "y": 560,
+        "x": 590,
+        "y": 340,
         "wires": [
             [
                 "b2168ebbead1bf8b"
@@ -433,11 +435,65 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 490,
-        "y": 560,
+        "x": 850,
+        "y": 340,
         "wires": [
             [
                 "6ce57218dc5a9ab3"
+            ]
+        ]
+    },
+    {
+        "id": "f69c501e663afe3e",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Light Threshold",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.lightThreshold",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 230,
+        "y": 260,
+        "wires": [
+            [
+                "14b55116b6fe69fd"
+            ]
+        ]
+    },
+    {
+        "id": "b3d86fe3b6c191ea",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Distance Threshold",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.distanceThreshold",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 540,
+        "y": 260,
+        "wires": [
+            [
+                "06c0606f5b6390d8"
             ]
         ]
     },
@@ -571,7 +627,7 @@
         }
     },
     {
-        "id": "1b1b8e49ad2939c5",
+        "id": "44e7085adc32c3f1",
         "type": "global-config",
         "env": [],
         "modules": {
