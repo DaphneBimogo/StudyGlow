@@ -13,8 +13,8 @@
         "z": "0e9d39a433bdc1cb",
         "name": "",
         "serial": "6c03d198e62dcfa3",
-        "x": 110,
-        "y": 60,
+        "x": 90,
+        "y": 140,
         "wires": [
             [
                 "147725d2a9143d09"
@@ -29,8 +29,8 @@
         "property": "payload",
         "action": "",
         "pretty": false,
-        "x": 310,
-        "y": 60,
+        "x": 290,
+        "y": 140,
         "wires": [
             [
                 "cc28edcbd9ac7826",
@@ -39,7 +39,8 @@
                 "4572164603a51252",
                 "7ac260091cd6e09d",
                 "f69c501e663afe3e",
-                "b3d86fe3b6c191ea"
+                "b3d86fe3b6c191ea",
+                "ca1d4da6cbe395d8"
             ]
         ]
     },
@@ -108,7 +109,7 @@
         "styleGlow": false,
         "className": "",
         "x": 120,
-        "y": 200,
+        "y": 380,
         "wires": [
             []
         ]
@@ -132,8 +133,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 150,
-        "y": 120,
+        "x": 70,
+        "y": 280,
         "wires": [
             [
                 "8a7935c930e00c81"
@@ -188,8 +189,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 830,
-        "y": 260,
+        "x": 1250,
+        "y": 220,
         "wires": [
             []
         ]
@@ -213,8 +214,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 500,
-        "y": 160,
+        "x": 940,
+        "y": 180,
         "wires": [
             [
                 "07c41bfe23a7a5d9"
@@ -226,7 +227,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "42e4597bb4324496",
-        "order": 1,
+        "order": 2,
         "width": "3",
         "height": "2",
         "name": "Operating Mode Indicator",
@@ -241,8 +242,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 810,
-        "y": 180,
+        "x": 1230,
+        "y": 140,
         "wires": []
     },
     {
@@ -264,7 +265,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 590,
+        "x": 930,
         "y": 120,
         "wires": [
             [
@@ -277,7 +278,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "42e4597bb4324496",
-        "order": 0,
+        "order": 4,
         "width": "3",
         "height": "2",
         "name": "LED Colour Indicator",
@@ -292,8 +293,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 840,
-        "y": 120,
+        "x": 1220,
+        "y": 60,
         "wires": []
     },
     {
@@ -315,8 +316,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 590,
-        "y": 80,
+        "x": 930,
+        "y": 60,
         "wires": [
             [
                 "590e490272739680"
@@ -329,8 +330,8 @@
         "z": "0e9d39a433bdc1cb",
         "name": "Send Commands to Arduino",
         "serial": "6c03d198e62dcfa3",
-        "x": 820,
-        "y": 460,
+        "x": 1000,
+        "y": 620,
         "wires": []
     },
     {
@@ -341,7 +342,7 @@
         "name": "Light Threshold Slider",
         "label": "Light Threshold",
         "tooltip": "",
-        "order": 0,
+        "order": 3,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -360,8 +361,8 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": true,
-        "x": 280,
-        "y": 340,
+        "x": 140,
+        "y": 460,
         "wires": [
             [
                 "23d3a7c48350c632"
@@ -380,8 +381,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 350,
-        "y": 460,
+        "x": 130,
+        "y": 560,
         "wires": [
             [
                 "6ce57218dc5a9ab3"
@@ -396,7 +397,7 @@
         "name": "Distance Threshold",
         "label": "Distance Threshold (cm)",
         "tooltip": "",
-        "order": 0,
+        "order": 1,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -415,8 +416,8 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": true,
-        "x": 590,
-        "y": 340,
+        "x": 1030,
+        "y": 260,
         "wires": [
             [
                 "b2168ebbead1bf8b"
@@ -435,8 +436,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 850,
-        "y": 340,
+        "x": 1310,
+        "y": 280,
         "wires": [
             [
                 "6ce57218dc5a9ab3"
@@ -462,7 +463,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 230,
+        "x": 390,
         "y": 260,
         "wires": [
             [
@@ -489,13 +490,258 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 540,
-        "y": 260,
+        "x": 680,
+        "y": 220,
         "wires": [
             [
                 "06c0606f5b6390d8"
             ]
         ]
+    },
+    {
+        "id": "ca1d4da6cbe395d8",
+        "type": "function",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Calculate Light Statistics",
+        "func": "// Get the current light value\nlet light = msg.payload.light;\n\n// Get the current date and time\nlet time = new Date().toLocaleString();\n\n// Retrieve the stored statistics\nlet stats = context.get(\"lightStats\");\n\n// Initialize statistics if they do not exist\nif (stats === undefined) {\n    stats = {\n        min: light,\n        max: light,\n        minTime: time,\n        maxTime: time\n    };\n}\n\n// Update the minimum value\nif (light < stats.min) {\n    stats.min = light;\n    stats.minTime = time;\n}\n\n// Update the maximum value\nif (light > stats.max) {\n    stats.max = light;\n    stats.maxTime = time;\n}\n\n// Save the updated statistics\ncontext.set(\"lightStats\", stats);\n\n// Send the statistics to the next node\nmsg.payload = stats;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 360,
+        "wires": [
+            [
+                "51cae5e1818bec9f",
+                "e0d7787751f7cfdf",
+                "3d93d5f5d89e1cb9",
+                "dd91a0a3a2879c37",
+                "085655e2ab81c962"
+            ]
+        ]
+    },
+    {
+        "id": "51cae5e1818bec9f",
+        "type": "debug",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Light Statistics Test",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 430,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "e0d7787751f7cfdf",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Minimum Light",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.min",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 760,
+        "y": 280,
+        "wires": [
+            [
+                "1af1b17fa6e57c09"
+            ]
+        ]
+    },
+    {
+        "id": "1af1b17fa6e57c09",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "9c386db03cc2dd3b",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "name": "Minimum Light",
+        "label": "Minimum Light",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1040,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "3d93d5f5d89e1cb9",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Maximum Light",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.max",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 760,
+        "y": 440,
+        "wires": [
+            [
+                "503e7517a9f87b3b"
+            ]
+        ]
+    },
+    {
+        "id": "dd91a0a3a2879c37",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Minimum Light Time",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.minTime",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 760,
+        "y": 360,
+        "wires": [
+            [
+                "89d0e4f7d6926f49"
+            ]
+        ]
+    },
+    {
+        "id": "085655e2ab81c962",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Maximum Light Time",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.maxTime",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 760,
+        "y": 520,
+        "wires": [
+            [
+                "447e2e38dde5a02e"
+            ]
+        ]
+    },
+    {
+        "id": "503e7517a9f87b3b",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "9c386db03cc2dd3b",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "Maximum Light",
+        "label": "Maximum Light",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1060,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "89d0e4f7d6926f49",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "9c386db03cc2dd3b",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Minimum Light Time",
+        "label": "Minimum recorded at",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1060,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "447e2e38dde5a02e",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "9c386db03cc2dd3b",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "name": "Maximum Light Time",
+        "label": "Maximum recorded at",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1160,
+        "y": 500,
+        "wires": []
     },
     {
         "id": "6c03d198e62dcfa3",
@@ -550,6 +796,22 @@
         "tab": ""
     },
     {
+        "id": "9c386db03cc2dd3b",
+        "type": "ui-group",
+        "name": "Light Statistics",
+        "page": "2ba6f994c282b840",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
         "id": "981f4364d0946baa",
         "type": "ui-page",
         "name": "Live Monitoring",
@@ -583,6 +845,44 @@
         "tabs": [],
         "untabbedGroups": "tabs",
         "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "2ba6f994c282b840",
+        "type": "ui-page",
+        "name": "Statistics",
+        "ui": "b9a1972491bda492",
+        "path": "/statistics",
+        "icon": "chart-line",
+        "layout": "grid",
+        "theme": "594fdc5a2b9693f9",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 2,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -627,7 +927,7 @@
         }
     },
     {
-        "id": "44e7085adc32c3f1",
+        "id": "cad3cd0a1785be08",
         "type": "global-config",
         "env": [],
         "modules": {
