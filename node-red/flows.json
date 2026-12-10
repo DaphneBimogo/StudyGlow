@@ -330,8 +330,8 @@
         "z": "0e9d39a433bdc1cb",
         "name": "Send Commands to Arduino",
         "serial": "6c03d198e62dcfa3",
-        "x": 1000,
-        "y": 620,
+        "x": 860,
+        "y": 720,
         "wires": []
     },
     {
@@ -503,7 +503,7 @@
         "type": "function",
         "z": "0e9d39a433bdc1cb",
         "name": "Calculate Light Statistics",
-        "func": "// Get the current light value\nlet light = msg.payload.light;\n\n// Get the current date and time\nlet time = new Date().toLocaleString();\n\n// Retrieve the stored statistics\nlet stats = context.get(\"lightStats\");\n\n// Initialize statistics if they do not exist\nif (stats === undefined) {\n    stats = {\n        min: light,\n        max: light,\n        minTime: time,\n        maxTime: time\n    };\n}\n\n// Update the minimum value\nif (light < stats.min) {\n    stats.min = light;\n    stats.minTime = time;\n}\n\n// Update the maximum value\nif (light > stats.max) {\n    stats.max = light;\n    stats.maxTime = time;\n}\n\n// Save the updated statistics\ncontext.set(\"lightStats\", stats);\n\n// Send the statistics to the next node\nmsg.payload = stats;\n\nreturn msg;",
+        "func": "// Get the current light value\nlet light = msg.payload.light;\n\n// Get the current date and time\nlet time = new Date().toLocaleString();\n\n// Retrieve the stored statistics\nlet stats = context.get(\"lightStats\");\n\n// Initialize statistics if they do not exist\nif (stats === undefined) {\n    stats = {\n        min: light,\n        max: light,\n        minTime: time,\n        maxTime: time,\n        readings: []\n    };\n}\n\n// Update the minimum value\nif (light < stats.min) {\n    stats.min = light;\n    stats.minTime = time;\n}\n\n// Update the maximum value\nif (light > stats.max) {\n    stats.max = light;\n    stats.maxTime = time;\n}\n\n// Initialize the array if it does not exist yet\nif (stats.readings === undefined) {\n    stats.readings = [];\n}\n\n// Add the current light reading to the array\nstats.readings.push(light);\n\n// Keep only the last 10 readings\nif (stats.readings.length > 10) {\n    stats.readings.shift();\n}\n\n// Calculate the sum of the readings\nlet sum = 0;\n\nfor (let i = 0; i < stats.readings.length; i++) {\n    sum = sum + stats.readings[i];\n}\n\n// Calculate the moving average\nstats.average = Math.round(sum / stats.readings.length);\n\n// Save the updated statistics\ncontext.set(\"lightStats\", stats);\n\n// Send the statistics to the next node\nmsg.payload = stats;\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -518,7 +518,8 @@
                 "e0d7787751f7cfdf",
                 "3d93d5f5d89e1cb9",
                 "dd91a0a3a2879c37",
-                "085655e2ab81c962"
+                "085655e2ab81c962",
+                "cbcabf02e5a64dfd"
             ]
         ]
     },
@@ -571,7 +572,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "9c386db03cc2dd3b",
-        "order": 1,
+        "order": 2,
         "width": "6",
         "height": "1",
         "name": "Minimum Light",
@@ -664,7 +665,7 @@
         "to": "",
         "reg": false,
         "x": 760,
-        "y": 520,
+        "y": 500,
         "wires": [
             [
                 "447e2e38dde5a02e"
@@ -676,7 +677,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "9c386db03cc2dd3b",
-        "order": 3,
+        "order": 4,
         "width": "6",
         "height": "1",
         "name": "Maximum Light",
@@ -700,7 +701,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "9c386db03cc2dd3b",
-        "order": 2,
+        "order": 3,
         "width": "6",
         "height": "1",
         "name": "Minimum Light Time",
@@ -724,7 +725,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "9c386db03cc2dd3b",
-        "order": 4,
+        "order": 5,
         "width": "6",
         "height": "1",
         "name": "Maximum Light Time",
@@ -741,6 +742,57 @@
         "valueType": "msg",
         "x": 1160,
         "y": 500,
+        "wires": []
+    },
+    {
+        "id": "cbcabf02e5a64dfd",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Light Average",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.average",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 760,
+        "y": 580,
+        "wires": [
+            [
+                "599f72b66aae7a33"
+            ]
+        ]
+    },
+    {
+        "id": "599f72b66aae7a33",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "9c386db03cc2dd3b",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "name": "Light Moving Average",
+        "label": "Moving Average (10 readings)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1140,
+        "y": 580,
         "wires": []
     },
     {
@@ -927,7 +979,7 @@
         }
     },
     {
-        "id": "cad3cd0a1785be08",
+        "id": "41a1bf13aa747923",
         "type": "global-config",
         "env": [],
         "modules": {
