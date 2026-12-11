@@ -14,7 +14,7 @@
         "name": "",
         "serial": "6c03d198e62dcfa3",
         "x": 90,
-        "y": 140,
+        "y": 280,
         "wires": [
             [
                 "147725d2a9143d09"
@@ -29,18 +29,19 @@
         "property": "payload",
         "action": "",
         "pretty": false,
-        "x": 290,
-        "y": 140,
+        "x": 230,
+        "y": 340,
         "wires": [
             [
                 "cc28edcbd9ac7826",
                 "7cc21e40a93c3343",
-                "1033f6a1a3151117",
                 "4572164603a51252",
-                "7ac260091cd6e09d",
                 "f69c501e663afe3e",
                 "b3d86fe3b6c191ea",
-                "ca1d4da6cbe395d8"
+                "ca1d4da6cbe395d8",
+                "f319ef9191d14b36",
+                "1033f6a1a3151117",
+                "7ac260091cd6e09d"
             ]
         ]
     },
@@ -56,8 +57,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 500,
-        "y": 20,
+        "x": 100,
+        "y": 480,
         "wires": []
     },
     {
@@ -108,8 +109,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 120,
-        "y": 380,
+        "x": 100,
+        "y": 740,
         "wires": [
             []
         ]
@@ -133,8 +134,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 70,
-        "y": 280,
+        "x": 130,
+        "y": 620,
         "wires": [
             [
                 "8a7935c930e00c81"
@@ -189,8 +190,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 1250,
-        "y": 220,
+        "x": 1510,
+        "y": 400,
         "wires": [
             []
         ]
@@ -214,8 +215,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 940,
-        "y": 180,
+        "x": 1080,
+        "y": 500,
         "wires": [
             [
                 "07c41bfe23a7a5d9"
@@ -242,8 +243,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1230,
-        "y": 140,
+        "x": 1530,
+        "y": 340,
         "wires": []
     },
     {
@@ -265,8 +266,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 930,
-        "y": 120,
+        "x": 1270,
+        "y": 400,
         "wires": [
             [
                 "67e33def53a1acf3"
@@ -293,8 +294,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1220,
-        "y": 60,
+        "x": 1480,
+        "y": 280,
         "wires": []
     },
     {
@@ -316,8 +317,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 930,
-        "y": 60,
+        "x": 1230,
+        "y": 320,
         "wires": [
             [
                 "590e490272739680"
@@ -330,8 +331,8 @@
         "z": "0e9d39a433bdc1cb",
         "name": "Send Commands to Arduino",
         "serial": "6c03d198e62dcfa3",
-        "x": 860,
-        "y": 720,
+        "x": 1140,
+        "y": 980,
         "wires": []
     },
     {
@@ -362,7 +363,7 @@
         "colorThumb": "",
         "showTextField": true,
         "x": 140,
-        "y": 460,
+        "y": 820,
         "wires": [
             [
                 "23d3a7c48350c632"
@@ -381,8 +382,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 130,
-        "y": 560,
+        "x": 190,
+        "y": 920,
         "wires": [
             [
                 "6ce57218dc5a9ab3"
@@ -416,8 +417,8 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": true,
-        "x": 1030,
-        "y": 260,
+        "x": 1390,
+        "y": 460,
         "wires": [
             [
                 "b2168ebbead1bf8b"
@@ -436,8 +437,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1310,
-        "y": 280,
+        "x": 1350,
+        "y": 600,
         "wires": [
             [
                 "6ce57218dc5a9ab3"
@@ -463,8 +464,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 390,
-        "y": 260,
+        "x": 370,
+        "y": 640,
         "wires": [
             [
                 "14b55116b6fe69fd"
@@ -490,8 +491,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 680,
-        "y": 220,
+        "x": 1080,
+        "y": 540,
         "wires": [
             [
                 "06c0606f5b6390d8"
@@ -503,7 +504,7 @@
         "type": "function",
         "z": "0e9d39a433bdc1cb",
         "name": "Calculate Light Statistics",
-        "func": "// Get the current light value\nlet light = msg.payload.light;\n\n// Get the current light threshold\nlet threshold = msg.payload.lightThreshold;\n\n// Get the current date and time\nlet time = new Date().toLocaleString();\n\n// Retrieve the stored statistics\nlet stats = context.get(\"lightStats\");\n\n// Initialize statistics if they do not exist\nif (stats === undefined) {\n    stats = {\n        min: light,\n        max: light,\n        minTime: time,\n        maxTime: time,\n        readings: []\n    };\n}\n\n// Update the minimum value\nif (light < stats.min) {\n    stats.min = light;\n    stats.minTime = time;\n}\n\n// Update the maximum value\nif (light > stats.max) {\n    stats.max = light;\n    stats.maxTime = time;\n}\n\n// Initialize the array if it does not exist yet\nif (stats.readings === undefined) {\n    stats.readings = [];\n}\n\n// Add the current light reading to the array\nstats.readings.push(light);\n\n// Keep only the last 10 readings\nif (stats.readings.length > 10) {\n    stats.readings.shift();\n}\n\n// Calculate the sum of the readings\nlet sum = 0;\n\nfor (let i = 0; i < stats.readings.length; i++) {\n    sum = sum + stats.readings[i];\n}\n\n// Calculate the moving average\nstats.average = Math.round(sum / stats.readings.length);\n\n// Calculate the light trend\nif (stats.previousLight === undefined) {\n    stats.trend = \"→ Stable\";\n} else {\n    let difference = light - stats.previousLight;\n\n    if (difference > 5) {\n        stats.trend = \"↑ Increasing\";\n    } else if (difference < -5) {\n        stats.trend = \"↓ Decreasing\";\n    } else {\n        stats.trend = \"→ Stable\";\n    }\n}\n\n// Store the current light value for the next comparison\nstats.previousLight = light;\n\n// Initialize the event counter\nif (stats.eventCount === undefined) {\n    stats.eventCount = 0;\n}\n\n// Check if the light is above the threshold\nlet aboveThreshold = light > threshold;\n\n// Count a new event when crossing above the threshold\nif (aboveThreshold && stats.wasAboveThreshold === false) {\n    stats.eventCount++;\n}\n\n// Store the current threshold state\nstats.wasAboveThreshold = aboveThreshold;\n\n// Save the updated statistics\ncontext.set(\"lightStats\", stats);\n\n// Send the statistics to the next node\nmsg.payload = stats;\n\nreturn msg;",
+        "func": "// Get the current light value\nlet light = msg.payload.light;\n\n// Get the current light threshold\nlet threshold = msg.payload.lightThreshold;\n\n// Get the current date and time\nlet time = new Date().toLocaleString();\n\n// Retrieve the stored statistics\nlet stats = context.get(\"lightStats\");\n\n// Initialize statistics if they do not exist\nif (stats === undefined) {\n    stats = {\n        min: light,\n        max: light,\n        minTime: time,\n        maxTime: time,\n        readings: []\n    };\n}\n\n// Update the minimum value\nif (light < stats.min) {\n    stats.min = light;\n    stats.minTime = time;\n}\n\n// Update the maximum value\nif (light > stats.max) {\n    stats.max = light;\n    stats.maxTime = time;\n}\n\n// Initialize the array if it does not exist yet\nif (stats.readings === undefined) {\n    stats.readings = [];\n}\n\n// Add the current light reading to the array\nstats.readings.push(light);\n\n// Keep only the last 10 readings\nif (stats.readings.length > 10) {\n    stats.readings.shift();\n}\n\n// Calculate the sum of the readings\nlet sum = 0;\n\nfor (let i = 0; i < stats.readings.length; i++) {\n    sum = sum + stats.readings[i];\n}\n\n// Calculate the moving average\nstats.average = Math.round(sum / stats.readings.length);\n\n// Calculate the light trend\nif (stats.previousLight === undefined) {\n    stats.trend = \"→ Stable\";\n} else {\n    let difference = light - stats.previousLight;\n\n    if (difference > 5) {\n        stats.trend = \"↑ Increasing\";\n    } else if (difference < -5) {\n        stats.trend = \"↓ Decreasing\";\n    } else {\n        stats.trend = \"→ Stable\";\n    }\n}\n\n// Store the current light value for the next comparison\nstats.previousLight = light;\n\n// Initialize the event counter\nif (stats.eventCount === undefined) {\n    stats.eventCount = 0;\n}\n\n// Check if the light is above the threshold\nlet aboveThreshold = light > threshold;\n\n// Count a new event when crossing above the threshold\nif (aboveThreshold && stats.wasAboveThreshold === false) {\n    stats.eventCount++;\n}\n\n// Get the current time in milliseconds\nlet now = Date.now();\n\n// Initialize the total time above threshold\nif (stats.timeAbove === undefined) {\n    stats.timeAbove = 0;\n}\n\n// Calculate the time spent above the threshold\nif (stats.lastReadingTime !== undefined) {\n    if (stats.wasAboveThreshold === true) {\n        stats.timeAbove += now - stats.lastReadingTime;\n    }\n}\n\n// Store the time of the current reading\nstats.lastReadingTime = now;\n\n// Convert milliseconds to seconds\nstats.timeAboveSeconds = Math.floor(stats.timeAbove / 1000);\n\n// Store the current threshold state\nstats.wasAboveThreshold = aboveThreshold;\n\n// Save the updated statistics\ncontext.set(\"lightStats\", stats);\n\n// Send the statistics to the next node\nmsg.payload = stats;\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -511,7 +512,7 @@
         "finalize": "",
         "libs": [],
         "x": 410,
-        "y": 360,
+        "y": 560,
         "wires": [
             [
                 "e0d7787751f7cfdf",
@@ -520,7 +521,8 @@
                 "085655e2ab81c962",
                 "cbcabf02e5a64dfd",
                 "90a1defc263d6015",
-                "91a5f2a43ef4403a"
+                "91a5f2a43ef4403a",
+                "d3d57eb8f0290633"
             ]
         ]
     },
@@ -537,8 +539,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 510,
-        "y": 560,
+        "x": 850,
+        "y": 580,
         "wires": []
     },
     {
@@ -560,8 +562,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 760,
-        "y": 280,
+        "x": 860,
+        "y": 640,
         "wires": [
             [
                 "1af1b17fa6e57c09"
@@ -573,7 +575,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "9c386db03cc2dd3b",
-        "order": 4,
+        "order": 5,
         "width": "6",
         "height": "1",
         "name": "Minimum Light",
@@ -588,8 +590,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1040,
-        "y": 320,
+        "x": 1140,
+        "y": 640,
         "wires": []
     },
     {
@@ -611,8 +613,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 760,
-        "y": 440,
+        "x": 820,
+        "y": 780,
         "wires": [
             [
                 "503e7517a9f87b3b"
@@ -638,8 +640,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 760,
-        "y": 360,
+        "x": 840,
+        "y": 700,
         "wires": [
             [
                 "89d0e4f7d6926f49"
@@ -665,8 +667,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 760,
-        "y": 500,
+        "x": 820,
+        "y": 840,
         "wires": [
             [
                 "447e2e38dde5a02e"
@@ -678,7 +680,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "9c386db03cc2dd3b",
-        "order": 6,
+        "order": 7,
         "width": "6",
         "height": "1",
         "name": "Maximum Light",
@@ -693,8 +695,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1060,
-        "y": 440,
+        "x": 1220,
+        "y": 780,
         "wires": []
     },
     {
@@ -702,7 +704,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "9c386db03cc2dd3b",
-        "order": 5,
+        "order": 6,
         "width": "6",
         "height": "1",
         "name": "Minimum Light Time",
@@ -717,8 +719,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1060,
-        "y": 380,
+        "x": 1140,
+        "y": 700,
         "wires": []
     },
     {
@@ -726,7 +728,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "9c386db03cc2dd3b",
-        "order": 7,
+        "order": 8,
         "width": "6",
         "height": "1",
         "name": "Maximum Light Time",
@@ -741,8 +743,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1160,
-        "y": 500,
+        "x": 1200,
+        "y": 860,
         "wires": []
     },
     {
@@ -764,8 +766,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 760,
-        "y": 580,
+        "x": 820,
+        "y": 920,
         "wires": [
             [
                 "599f72b66aae7a33"
@@ -777,7 +779,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "9c386db03cc2dd3b",
-        "order": 3,
+        "order": 4,
         "width": "6",
         "height": "1",
         "name": "Light Moving Average",
@@ -792,8 +794,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1140,
-        "y": 580,
+        "x": 1220,
+        "y": 920,
         "wires": []
     },
     {
@@ -808,8 +810,8 @@
         "septopics": false,
         "property": "payload.trend",
         "topi": "topic",
-        "x": 450,
-        "y": 440,
+        "x": 430,
+        "y": 820,
         "wires": [
             [
                 "51cae5e1818bec9f",
@@ -836,8 +838,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 650,
-        "y": 640,
+        "x": 670,
+        "y": 1020,
         "wires": [
             [
                 "44982093a6d063a4"
@@ -849,7 +851,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "9c386db03cc2dd3b",
-        "order": 2,
+        "order": 3,
         "width": 0,
         "height": 0,
         "name": "Light Trend",
@@ -864,8 +866,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 950,
-        "y": 660,
+        "x": 910,
+        "y": 1020,
         "wires": []
     },
     {
@@ -887,8 +889,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 510,
-        "y": 720,
+        "x": 550,
+        "y": 1100,
         "wires": [
             [
                 "1772b972f1fd0556"
@@ -900,7 +902,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "9c386db03cc2dd3b",
-        "order": 1,
+        "order": 2,
         "width": 0,
         "height": 0,
         "name": "Light Event Count",
@@ -915,8 +917,512 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 810,
-        "y": 780,
+        "x": 1070,
+        "y": 1100,
+        "wires": []
+    },
+    {
+        "id": "d3d57eb8f0290633",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Time Above Threshold",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.timeAboveSeconds",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 610,
+        "y": 1180,
+        "wires": [
+            [
+                "897965ce74a50094"
+            ]
+        ]
+    },
+    {
+        "id": "897965ce74a50094",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "9c386db03cc2dd3b",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Time Above Threshold",
+        "label": "Time Above Threshold (s)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1100,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "f319ef9191d14b36",
+        "type": "function",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Calculate Distance Statistics",
+        "func": "// Get the current distance and threshold\nlet distance = msg.payload.distance;\nlet threshold = msg.payload.distanceThreshold;\n\n// Get the current date and time\nlet time = new Date().toLocaleString();\nlet now = Date.now();\n\n// Retrieve the stored statistics\nlet stats = context.get(\"distanceStats\");\n\n// Ignore invalid distance measurements\nif (!Number.isFinite(distance) || distance <= 0) {\n    if (stats !== undefined) {\n        stats.lastReadingTime = undefined;\n        stats.wasAboveThreshold = undefined;\n        stats.previousDistance = undefined;\n        context.set(\"distanceStats\", stats);\n    }\n    return null;\n}\n\n// Initialize statistics\nif (stats === undefined) {\n    stats = {\n        min: distance,\n        max: distance,\n        minTime: time,\n        maxTime: time,\n        readings: [],\n        eventCount: 0,\n        timeAbove: 0\n    };\n}\n\n// Update the minimum distance\nif (distance < stats.min) {\n    stats.min = distance;\n    stats.minTime = time;\n}\n\n// Update the maximum distance\nif (distance > stats.max) {\n    stats.max = distance;\n    stats.maxTime = time;\n}\n\n// Add the current distance reading\nstats.readings.push(distance);\n\n// Keep only the last 10 readings\nif (stats.readings.length > 10) {\n    stats.readings.shift();\n}\n\n// Calculate the sum of the readings\nlet sum = 0;\n\nfor (let i = 0; i < stats.readings.length; i++) {\n    sum = sum + stats.readings[i];\n}\n\n// Calculate the moving average with 2 decimals\nstats.average = Number(\n    (sum / stats.readings.length).toFixed(2)\n);\n\n// Calculate the distance trend\nif (stats.previousDistance === undefined) {\n    stats.trend = \"→ Stable\";\n} else {\n    let difference = distance - stats.previousDistance;\n\n    if (difference > 1) {\n        stats.trend = \"↑ Increasing\";\n    } else if (difference < -1) {\n        stats.trend = \"↓ Decreasing\";\n    } else {\n        stats.trend = \"→ Stable\";\n    }\n}\n\n// Store the current distance\nstats.previousDistance = distance;\n\n// Check if the distance is above the threshold\nlet aboveThreshold = distance > threshold;\n\n// Count threshold events\nif (aboveThreshold && stats.wasAboveThreshold === false) {\n    stats.eventCount++;\n}\n\n// Calculate the time above the threshold\nif (stats.lastReadingTime !== undefined) {\n    if (stats.wasAboveThreshold === true) {\n        stats.timeAbove += now - stats.lastReadingTime;\n    }\n}\n\n// Update the previous time and threshold state\nstats.lastReadingTime = now;\nstats.wasAboveThreshold = aboveThreshold;\n\n// Convert milliseconds to seconds\nstats.timeAboveSeconds = Math.floor(stats.timeAbove / 1000);\n\n// Save the updated statistics\ncontext.set(\"distanceStats\", stats);\n\n// Send the statistics to the next node\nmsg.payload = stats;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 200,
+        "wires": [
+            [
+                "8a3b726cbc98f1e7",
+                "31ee2f076d64aadf",
+                "e4a815ddb0e0abcc",
+                "4473e148fa734cc4",
+                "4afa39432c1c9d33",
+                "844281a0b3426d4b",
+                "ded59ce2530f3c79",
+                "65686a5ea1b08c10",
+                "335193af49d29932"
+            ]
+        ]
+    },
+    {
+        "id": "8a3b726cbc98f1e7",
+        "type": "debug",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Distance Statistics Test",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1370,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "31ee2f076d64aadf",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Minimum Distance",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.min",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 40,
+        "wires": [
+            [
+                "59f3c48240d80417"
+            ]
+        ]
+    },
+    {
+        "id": "e4a815ddb0e0abcc",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Minimum Distance Time",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.minTime",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 650,
+        "y": 100,
+        "wires": [
+            [
+                "f8181e552864bcba"
+            ]
+        ]
+    },
+    {
+        "id": "4473e148fa734cc4",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Maximum Distance",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.max",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 640,
+        "y": 160,
+        "wires": [
+            [
+                "7efeb44997ba0d52"
+            ]
+        ]
+    },
+    {
+        "id": "4afa39432c1c9d33",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Maximum Distance Time",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.maxTime",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 220,
+        "wires": [
+            [
+                "c70266e9ef85c1a5"
+            ]
+        ]
+    },
+    {
+        "id": "844281a0b3426d4b",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Distance Average",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.average",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 630,
+        "y": 300,
+        "wires": [
+            [
+                "cf04319a98465840"
+            ]
+        ]
+    },
+    {
+        "id": "ded59ce2530f3c79",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Distance Trend",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.trend",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 620,
+        "y": 360,
+        "wires": [
+            [
+                "756d926cf85f6593"
+            ]
+        ]
+    },
+    {
+        "id": "65686a5ea1b08c10",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Distance Event Count",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.eventCount",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 580,
+        "y": 440,
+        "wires": [
+            [
+                "bbd48a69de3bf60e"
+            ]
+        ]
+    },
+    {
+        "id": "335193af49d29932",
+        "type": "change",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Extract Distance Time Above",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.timeAboveSeconds",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 580,
+        "y": 520,
+        "wires": [
+            [
+                "bfeb17df294dcea5"
+            ]
+        ]
+    },
+    {
+        "id": "756d926cf85f6593",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "a6c2177800827789",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Distance Trend",
+        "label": "Distance Trend",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 920,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "cf04319a98465840",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "a6c2177800827789",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "name": "Distance Moving Average",
+        "label": "Moving Average (10 readings)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 990,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "59f3c48240d80417",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "a6c2177800827789",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "Minimum Distance",
+        "label": "Minimum Distance (cm)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 970,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "f8181e552864bcba",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "a6c2177800827789",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "Minimum Distance Time",
+        "label": "Minimum recorded at",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 970,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "7efeb44997ba0d52",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "a6c2177800827789",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "Maximum Distance",
+        "label": "Maximum Distance (cm)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1010,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "c70266e9ef85c1a5",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "a6c2177800827789",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "Maximum Distance Time",
+        "label": "Maximum recorded at",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1050,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "bbd48a69de3bf60e",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "a6c2177800827789",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Distance Event Count",
+        "label": "Distance Threshold Events",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 920,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "bfeb17df294dcea5",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "a6c2177800827789",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Distance Time Above",
+        "label": "Time Above Threshold (s)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 980,
+        "y": 460,
         "wires": []
     },
     {
@@ -979,6 +1485,22 @@
         "width": 6,
         "height": 1,
         "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "a6c2177800827789",
+        "type": "ui-group",
+        "name": "Distance Statistics",
+        "page": "2ba6f994c282b840",
+        "width": 6,
+        "height": 1,
+        "order": 2,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -1103,7 +1625,7 @@
         }
     },
     {
-        "id": "4642c6dcfd0aab6c",
+        "id": "4d28135c07732a2d",
         "type": "global-config",
         "env": [],
         "modules": {
