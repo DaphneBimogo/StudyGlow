@@ -109,8 +109,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 100,
-        "y": 740,
+        "x": 180,
+        "y": 760,
         "wires": [
             []
         ]
@@ -138,7 +138,8 @@
         "y": 620,
         "wires": [
             [
-                "8a7935c930e00c81"
+                "8a7935c930e00c81",
+                "a93a9cbda9a77cd9"
             ]
         ]
     },
@@ -219,7 +220,8 @@
         "y": 500,
         "wires": [
             [
-                "07c41bfe23a7a5d9"
+                "07c41bfe23a7a5d9",
+                "4d72fa77f2122c5d"
             ]
         ]
     },
@@ -1466,6 +1468,130 @@
         ]
     },
     {
+        "id": "a93a9cbda9a77cd9",
+        "type": "ui-chart",
+        "z": "0e9d39a433bdc1cb",
+        "group": "daac68765d156a6b",
+        "name": "Ambient Light History",
+        "label": "Ambient Light History",
+        "order": 3,
+        "chartType": "line",
+        "category": "Ambient Light",
+        "categoryType": "str",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Light Level (ADC)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "1023",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": "2",
+        "showLegend": false,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 260,
+        "y": 1000,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4d72fa77f2122c5d",
+        "type": "ui-chart",
+        "z": "0e9d39a433bdc1cb",
+        "group": "daac68765d156a6b",
+        "name": "Object Distance History",
+        "label": "Object Distance History",
+        "order": 4,
+        "chartType": "line",
+        "category": "Object Distance",
+        "categoryType": "str",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Distance (cm)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "400",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": "2",
+        "showLegend": false,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1530,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
         "id": "6c03d198e62dcfa3",
         "type": "serial-port",
         "name": "StudyGlow Arduino",
@@ -1681,7 +1807,7 @@
         }
     },
     {
-        "id": "f28fa0caf5fbc5a0",
+        "id": "a8b64dc2b19f707b",
         "type": "global-config",
         "env": [],
         "modules": {
