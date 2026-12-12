@@ -139,7 +139,8 @@
         "wires": [
             [
                 "8a7935c930e00c81",
-                "a93a9cbda9a77cd9"
+                "a93a9cbda9a77cd9",
+                "dc1017baa555a299"
             ]
         ]
     },
@@ -1474,7 +1475,7 @@
         "group": "daac68765d156a6b",
         "name": "Ambient Light History",
         "label": "Ambient Light History",
-        "order": 3,
+        "order": 4,
         "chartType": "line",
         "category": "Ambient Light",
         "categoryType": "str",
@@ -1536,7 +1537,7 @@
         "group": "daac68765d156a6b",
         "name": "Object Distance History",
         "label": "Object Distance History",
-        "order": 4,
+        "order": 5,
         "chartType": "line",
         "category": "Object Distance",
         "categoryType": "str",
@@ -1590,6 +1591,50 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "dc1017baa555a299",
+        "type": "function",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Convert Light Percentage",
+        "func": "// Get the raw light reading\nlet light = msg.payload;\n\n// Convert the raw value to a percentage\nlet percentage = (light / 1023) * 100;\n\n// Round to one decimal place\nmsg.payload = Number(percentage.toFixed(1));\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 250,
+        "y": 1060,
+        "wires": [
+            [
+                "837d5c032a7b1e34"
+            ]
+        ]
+    },
+    {
+        "id": "837d5c032a7b1e34",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "daac68765d156a6b",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "Relative Light Percentage",
+        "label": "Relative Light Level (%)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 310,
+        "y": 1160,
+        "wires": []
     },
     {
         "id": "6c03d198e62dcfa3",
@@ -1807,7 +1852,7 @@
         }
     },
     {
-        "id": "a8b64dc2b19f707b",
+        "id": "80c07de92bd415fd",
         "type": "global-config",
         "env": [],
         "modules": {
