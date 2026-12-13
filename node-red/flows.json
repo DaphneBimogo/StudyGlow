@@ -14,10 +14,10 @@
         "name": "",
         "serial": "6c03d198e62dcfa3",
         "x": 90,
-        "y": 280,
+        "y": 260,
         "wires": [
             [
-                "147725d2a9143d09"
+                "0d097791e7adf89a"
             ]
         ]
     },
@@ -29,8 +29,8 @@
         "property": "payload",
         "action": "",
         "pretty": false,
-        "x": 230,
-        "y": 340,
+        "x": 310,
+        "y": 320,
         "wires": [
             [
                 "cc28edcbd9ac7826",
@@ -51,7 +51,7 @@
         "type": "debug",
         "z": "0e9d39a433bdc1cb",
         "name": "debug 4",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -989,8 +989,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 320,
-        "y": 200,
+        "x": 260,
+        "y": 180,
         "wires": [
             [
                 "8a3b726cbc98f1e7",
@@ -1461,7 +1461,7 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 120,
+        "x": 80,
         "y": 80,
         "wires": [
             [
@@ -1683,6 +1683,26 @@
         "wires": []
     },
     {
+        "id": "0d097791e7adf89a",
+        "type": "function",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Validate Arduino Message",
+        "func": "// Remove unnecessary spaces and newline characters\nlet data = msg.payload.trim();\n\n// Check if the message has the expected JSON structure\nlet pattern = /^\\{.*\\}$/;\n\nif (!pattern.test(data)) {\n    return null;\n}\n\n// Check if the message contains valid JSON\ntry {\n    let values = JSON.parse(data);\n\n    // Check that the required numeric values exist\n    if (!Number.isFinite(values.light) ||\n        !Number.isFinite(values.distance) ||\n        !Number.isFinite(values.joystickX) ||\n        !Number.isFinite(values.joystickY) ||\n        !Number.isFinite(values.lightThreshold) ||\n        !Number.isFinite(values.distanceThreshold)) {\n        return null;\n    }\n\n    // Forward the valid message\n    msg.payload = data;\n    return msg;\n\n} catch (error) {\n    // Ignore invalid JSON messages\n    return null;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 60,
+        "wires": [
+            [
+                "147725d2a9143d09"
+            ]
+        ]
+    },
+    {
         "id": "6c03d198e62dcfa3",
         "type": "serial-port",
         "name": "StudyGlow Arduino",
@@ -1898,7 +1918,7 @@
         }
     },
     {
-        "id": "13dc3f8a61ef0f92",
+        "id": "a4960be012d6fbe7",
         "type": "global-config",
         "env": [],
         "modules": {
