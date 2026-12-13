@@ -41,7 +41,8 @@
                 "ca1d4da6cbe395d8",
                 "f319ef9191d14b36",
                 "1033f6a1a3151117",
-                "7ac260091cd6e09d"
+                "7ac260091cd6e09d",
+                "49faa07370eadd5d"
             ]
         ]
     },
@@ -54,7 +55,8 @@
         "tosidebar": true,
         "console": false,
         "tostatus": false,
-        "complete": "false",
+        "complete": "payload",
+        "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
         "x": 100,
@@ -534,7 +536,7 @@
         "type": "debug",
         "z": "0e9d39a433bdc1cb",
         "name": "Light Statistics Test",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -542,8 +544,8 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 850,
-        "y": 580,
+        "x": 890,
+        "y": 620,
         "wires": []
     },
     {
@@ -565,8 +567,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 860,
-        "y": 640,
+        "x": 820,
+        "y": 660,
         "wires": [
             [
                 "1af1b17fa6e57c09"
@@ -1008,7 +1010,7 @@
         "type": "debug",
         "z": "0e9d39a433bdc1cb",
         "name": "Distance Statistics Test",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -1637,6 +1639,50 @@
         "wires": []
     },
     {
+        "id": "49faa07370eadd5d",
+        "type": "function",
+        "z": "0e9d39a433bdc1cb",
+        "name": "Check Threshold Alerts",
+        "func": "// Get the current sensor readings and thresholds\nlet light = msg.payload.light;\nlet distance = msg.payload.distance;\nlet lightThreshold = msg.payload.lightThreshold;\nlet distanceThreshold = msg.payload.distanceThreshold;\n\n// Check the current conditions\nif (light < lightThreshold && distance > 0 && distance < distanceThreshold) {\n    msg.payload = \"🔴 Low light and object too close\";\n}\nelse if (light < lightThreshold) {\n    msg.payload = \"🟡 Light level too low\";\n}\nelse if (distance > 0 && distance < distanceThreshold) {\n    msg.payload = \"🟠 Object too close\";\n}\nelse if (distance <= 0) {\n    msg.payload = \"⚪ Distance reading unavailable\";\n}\nelse {\n    msg.payload = \"🟢 Normal study conditions\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 480,
+        "wires": [
+            [
+                "16b60939d7ce941b"
+            ]
+        ]
+    },
+    {
+        "id": "16b60939d7ce941b",
+        "type": "ui-text",
+        "z": "0e9d39a433bdc1cb",
+        "group": "42e4597bb4324496",
+        "order": 5,
+        "width": "6",
+        "height": "1",
+        "name": "Study Environment Alert",
+        "label": "Environment Alert",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 750,
+        "y": 580,
+        "wires": []
+    },
+    {
         "id": "6c03d198e62dcfa3",
         "type": "serial-port",
         "name": "StudyGlow Arduino",
@@ -1852,7 +1898,7 @@
         }
     },
     {
-        "id": "80c07de92bd415fd",
+        "id": "13dc3f8a61ef0f92",
         "type": "global-config",
         "env": [],
         "modules": {
