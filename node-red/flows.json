@@ -233,7 +233,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "42e4597bb4324496",
-        "order": 1,
+        "order": 2,
         "width": "3",
         "height": "2",
         "name": "Operating Mode Indicator",
@@ -284,7 +284,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "42e4597bb4324496",
-        "order": 2,
+        "order": 3,
         "width": "3",
         "height": "2",
         "name": "LED Colour Indicator",
@@ -348,7 +348,7 @@
         "name": "Light Threshold Slider",
         "label": "Light Threshold",
         "tooltip": "",
-        "order": 3,
+        "order": 4,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -403,7 +403,7 @@
         "name": "Distance Threshold",
         "label": "Distance Threshold (cm)",
         "tooltip": "",
-        "order": 4,
+        "order": 5,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -1663,7 +1663,7 @@
         "type": "ui-text",
         "z": "0e9d39a433bdc1cb",
         "group": "42e4597bb4324496",
-        "order": 5,
+        "order": 6,
         "width": "6",
         "height": "1",
         "name": "Study Environment Alert",
@@ -1700,6 +1700,31 @@
             [
                 "147725d2a9143d09"
             ]
+        ]
+    },
+    {
+        "id": "3851f85aff81ed86",
+        "type": "ui-template",
+        "z": "0e9d39a433bdc1cb",
+        "group": "42e4597bb4324496",
+        "page": "",
+        "ui": "",
+        "name": "StudyGlow Header",
+        "order": 1,
+        "width": "6",
+        "height": "3",
+        "head": "",
+        "format": "<template>\n    <div class=\"studyglow-header\">\n        <h1>💡 StudyGlow</h1>\n        <h3>Smart Study Environment Monitor</h3>\n        <p>Monitor • Understand • Adjust</p>\n    </div>\n</template>\n\n\n<style>\n    .studyglow-header {\n        background-color: #eaf0f8;\n        color: #345b8c;\n        padding: 15px;\n        border-radius: 12px;\n        text-align: center;\n        border: 1px solid #b8c9df;\n    }\n\n    .studyglow-header h1 {\n        font-size: 28px;\n        margin: 0;\n    }\n\n    .studyglow-header h3 {\n        font-size: 16px;\n        color: #334155;\n        margin: 8px 0;\n    }\n\n    .studyglow-header p {\n        font-size: 13px;\n        color: #64748b;\n        margin: 5px 0;\n    }\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 550,
+        "y": 1280,
+        "wires": [
+            []
         ]
     },
     {
@@ -1918,7 +1943,7 @@
         }
     },
     {
-        "id": "a4960be012d6fbe7",
+        "id": "047b6141807d03d1",
         "type": "global-config",
         "env": [],
         "modules": {
