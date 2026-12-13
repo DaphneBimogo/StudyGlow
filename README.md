@@ -223,6 +223,8 @@ To overcome these difficulties, I divided the project into smaller tasks, tested
 
 If I had to do this project again, I would allocate more time to programming, integration and testing.
 
+I would start the project earlier to spread my development and commits over a longer period instead of concentrating most of the work within two weeks.
+
 I would also keep a development journal to record the problems I encountered, their solutions and what I learned during each step. This would make it easier to track my progress and prepare my final documentation and oral defence.
 
 ### Sources and AI Tools
