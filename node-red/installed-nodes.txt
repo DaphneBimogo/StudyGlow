@@ -1,14 +1,18 @@
+
 StudyGlow - Installed Node-RED packages
 
 Node-RED version: 5.0.10
 
-Extra installed packages:
+Required packages:
 
 - @flowfuse/node-red-dashboard (1.38.0)
   Used to create the StudyGlow Dashboard 2.0.
 
-- node-red-dashboard (3.6.6)
-  Original Node-RED dashboard package installed in the environment.
-
 - node-red-node-serialport (2.1.0)
   Used for two-way serial communication between Arduino and Node-RED.
+
+Additional installed package (not required by StudyGlow):
+
+- node-red-dashboard (3.6.6)
+  Original Node-RED dashboard package installed in the
+  environment but not used in the StudyGlow project.
