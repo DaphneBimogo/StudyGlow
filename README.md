@@ -18,11 +18,48 @@ Tier 2.
 
 StudyGlow uses three inputs, including a joystick that was not used in class, and supports two-way communication between Arduino and Node-RED.
 
+### Tier 1 Checklist
+
+- [x] Clear creative concept and target audience.
+- [x] Two different sensors: LDR and ultrasonic sensor.
+- [x] Reactive output: RGB LED.
+- [x] Arduino sends data over serial.
+- [x] Incoming message validation using regex.
+- [x] Real-time sensor gauges and history charts.
+- [x] At least two live statistics.
+- [x] Threshold alerts on the dashboard.
+- [x] Raw analog value and converted value displayed together.
+- [x] Clean and commented Arduino code using functions.
+
+### Tier 2 Checklist
+
+- [x] All Tier 1 requirements.
+- [x] Three input components: LDR, ultrasonic sensor and joystick.
+- [x] Input not used in class: joystick.
+- [x] Two-way communication with two dashboard controls.
+- [x] Adjustable light and distance thresholds.
+- [x] Richer live statistics.
+- [x] Reset Statistics button.
+- [x] Two dashboard pages: Live Monitoring and Statistics.
+- [x] Custom HTML/CSS styling using a template node.
+
+
 ## 3. Live Statistics
 
 StudyGlow calculates and displays live statistics for both the ambient light level and the distance of nearby objects.
 
 The ambient light level is measured using raw analog readings (ADC values from 0 to 1023), while the distance is measured in centimetres (cm).
+
+The dashboard also displays the relative light level as a percentage next to the raw ADC value.
+
+The conversion is calculated using the following formula:
+
+Relative light level (%) = (Raw ADC value / 1023) × 100
+
+For example, a raw value of 512 corresponds to approximately 50%.
+
+This percentage makes the light readings easier to understand. It represents the relative ADC level, not the actual light intensity in lux.
+
 
 - **Minimum:** Shows the lowest recorded value.
 - **Maximum:** Shows the highest recorded value.
@@ -78,7 +115,6 @@ The same COM port and baud rate must be configured in Node-RED to establish seri
 
 - @flowfuse/node-red-dashboard (1.38.0)
 - node-red-node-serialport (2.1.0)
-- node-red-dashboard (3.6.6)
 
 The complete list of installed packages is available in [installed-nodes.txt](node-red/installed-nodes.txt).
 
@@ -101,7 +137,73 @@ StudyGlow uses Dashboard 2.0 for its user interface and serial port nodes for co
 13. Use the Live Monitoring page to view sensor readings, operating mode, LED colour and adjust the thresholds.
 14. Use the Statistics page to view and reset the live statistics.
 
-## 5. Process & Reflection
+## 5. Communication Protocol
+
+StudyGlow uses two-way serial communication between Arduino and Node-RED through a USB connection at 9600 baud.
+
+### Arduino to Node-RED
+
+Arduino sends measurements and system information in JSON format approximately every 500 milliseconds.
+
+Example message:
+
+```json
+{
+  "light": 209,
+  "distance": 45.50,
+  "joystickX": 504,
+  "joystickY": 503,
+  "button": 0,
+  "mode": "AUTO",
+  "colour": "GREEN",
+  "lightThreshold": 60,
+  "distanceThreshold": 30.00
+}
+```
+
+Each message ends with a newline character, allowing Node-RED to separate incoming messages.
+
+The validation function checks incoming messages in three steps:
+
+1. A regular expression checks whether the message starts and ends with curly brackets.
+2. JSON.parse() checks whether the message contains valid JSON.
+3. Number.isFinite() checks whether the required numeric fields contain valid finite numbers.
+
+Invalid messages are ignored using return null. Valid messages are forwarded to the JSON node for further processing.
+
+This helps prevent malformed messages from reaching the dashboard and affecting the live statistics.
+
+A distance value of -1 indicates that the ultrasonic sensor did not receive an echo within the configured timeout.
+
+### Node-RED to Arduino
+
+Node-RED sends commands to Arduino when the user changes a threshold on the dashboard.
+
+| Command example | Purpose |
+| --- | --- |
+| LIGHT:100 | Changes the low light threshold to 100 ADC |
+| DISTANCE:50 | Changes the distance threshold to 50 cm |
+
+Arduino reads each command until a newline character, identifies the command using its prefix and converts the received value into a number.
+
+The accepted threshold ranges are:
+
+- Light threshold: 1 to 399 ADC.
+- Distance threshold: 2 to 400 cm.
+
+Arduino sends the updated thresholds back to Node-RED to keep the dashboard synchronized with the current settings.
+
+### Distance Conversion
+
+The ultrasonic sensor measures the time taken for a sound pulse to travel to an object and return.
+
+Distance (cm) = Duration (microseconds) × 0.0343 / 2
+
+The value 0.0343 represents the approximate speed of sound in centimetres per microsecond.
+
+The result is divided by two because the sound travels to the object and back.
+
+## 6. Process & Reflection
 
 ### Plan vs. Actual Progress
 
